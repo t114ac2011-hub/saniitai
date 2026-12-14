@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登入｜三位一體♡藥理循環</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <!-- 手機版開關：寬度 ≤ 1023px（或網址加 ?mobile）就加上 is-m。斷點要和 js/mobile-inner.js 的 BREAKPOINT 一致 -->
+  <script>
+    if (matchMedia("(max-width:1023px)").matches || /[?&]mobile\b/.test(location.search)) document.documentElement.classList.add("is-m");
+  </script>
+</head>
+<body>
+  <!-- 設計稿 1440 x 1492 -->
+  <main class="stage" style="--H:1492" id="stage">
+    <div id="site-footer"></div>
+    <h2 class="t title center" style="--y:188">登入</h2>
+
+    <div class="a" style="--x:320;--y:281.6;--w:802;--h:687;background:var(--cream)"></div>
+    <div class="a wood-img img nofx" style="--x:310;--y:269;--w:821;--h:711;border:calc(14*var(--u)) solid #6b3a1e;box-shadow:inset 0 0 0 calc(3*var(--u)) #a3622f" data-img="images/frame-wood.png"></div>
+
+    <form id="login-form" autocomplete="on">
+      <label class="t f5 s32" style="--x:442;--y:447" for="u">用戶名稱</label>
+      <input class="field" id="u" name="username" required style="left:calc(630*var(--u));top:calc(452*var(--u));width:calc(420*var(--u))">
+
+      <label class="t f5 s32" style="--x:442;--y:528" for="p">密碼</label>
+      <input class="field" id="p" name="password" type="password" required style="left:calc(630*var(--u));top:calc(533*var(--u));width:calc(420*var(--u))">
+
+      <input class="chk" type="checkbox" id="rm" style="left:calc(442*var(--u));top:calc(636*var(--u))">
+      <label class="t f5 s24" for="rm" style="--x:486;--y:634">記住我</label>
+
+      <!-- 以下兩個為補充元素（Figma 稿面上沒有），可自行刪除 -->
+      <button class="btn green" type="submit" style="left:calc(630*var(--u));top:calc(740*var(--u));width:calc(218*var(--u));height:calc(52*var(--u));font-size:calc(24*var(--u))">登入</button>
+      <a class="t form-link" href="register.html" style="--x:870;--y:754">還沒有帳號？註冊新帳號</a>
+    </form>
+
+    <div id="site-nav"></div>
+  </main>
+
+  <!-- 手機版（內容由 js/mobile-inner.js 產生） -->
+  <main class="mstage" id="mstage" data-page="login"></main>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("登入送出（此處可串接你的後端）");
+    });
+  </script>
+  <script src="js/mobile-inner.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>藥師介紹｜三位一體♡藥理循環</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <!-- 手機版開關：寬度 ≤ 1023px（或網址加 ?mobile）就加上 is-m。斷點要和 js/mobile-inner.js 的 BREAKPOINT 一致 -->
+  <script>
+    if (matchMedia("(max-width:1023px)").matches || /[?&]mobile\b/.test(location.search)) document.documentElement.classList.add("is-m");
+  </script>
+</head>
+<body>
+  <!-- 設計稿 1440 x 1920；?id=si（陳受思）/ jie（陳婕yo）/ li3（陳俐三） -->
+  <main class="stage" style="--H:1920" id="stage">
+    <div id="site-footer"></div>
+    <h2 class="t title" id="ph-title" style="--x:172;--y:354"></h2>
+    <div class="a img contain" id="ph-card"></div>
+    <div id="site-nav"></div>
+  </main>
+
+  <!-- 手機版（內容由 js/mobile-inner.js 產生） -->
+  <main class="mstage" id="mstage" data-page="pharmacist"></main>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const key = new URLSearchParams(location.search).get("id");
+      const p = PHARMACISTS[key] || PHARMACISTS.si;
+      const [x, y, w, h] = p.card;
+      document.title = p.title + "｜三位一體♡藥理循環";
+      const t = document.getElementById("ph-title");
+      t.textContent = p.title;
+      t.style.setProperty("--x", x + 10);
+      t.style.setProperty("--y", 354);
+      const c = document.getElementById("ph-card");
+      ["x","y","w","h"].forEach((k, i) => c.style.setProperty("--" + k, [x, y, w, h][i]));
+      c.dataset.img = p.img;
+      loadSlots(document.getElementById("stage"));
+    })();
+  </script>
+  <script src="js/mobile-inner.js"></script>
+</body>
+</html>

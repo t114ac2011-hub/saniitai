@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品下單｜三位一體♡藥理循環</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <!-- 手機版開關：寬度 ≤ 1023px（或網址加 ?mobile）就加上 is-m。斷點要和 js/mobile-inner.js 的 BREAKPOINT 一致 -->
+  <script>
+    if (matchMedia("(max-width:1023px)").matches || /[?&]mobile\b/.test(location.search)) document.documentElement.classList.add("is-m");
+  </script>
+</head>
+<body>
+  <!-- 設計稿 1440 x 1920（商品詳情頁 03.01 ~ 03.18 共用此版型，用 ?id=01 ~ 18 切換商品） -->
+  <main class="stage" style="--H:1920" id="stage">
+    <div id="site-footer"></div>
+
+    <h2 class="t title" style="--x:120;--y:195">商品下單</h2>
+
+    <!-- 木框＋米色底 -->
+    <div class="a" style="--x:124;--y:261;--w:1184;--h:624;background:var(--cream)"></div>
+    <div class="a wood-img img nofx" style="--x:120;--y:246;--w:1201;--h:646;border:calc(14*var(--u)) solid #6b3a1e;box-shadow:inset 0 0 0 calc(3*var(--u)) #a3622f" data-img="images/frame-wood.png"></div>
+
+    <!-- 商品圖底 -->
+    <div class="a img" style="--x:199;--y:320;--w:547;--h:480;background-color:#e1d5b8" data-img="images/product-bg.png"></div>
+    <div id="pd-imgs"></div>
+
+    <!-- 右側文字（由 js/product.js 依 ?id= 填入） -->
+    <div class="pd-col" id="pd-col"></div>
+
+    <div id="pd-thumbs"></div>
+
+    <button class="btn red"   id="btn-add" style="left:calc(766*var(--u));top:calc(756*var(--u));width:calc(218*var(--u));height:calc(52*var(--u));font-size:calc(24*var(--u))">加入購物車</button>
+    <button class="btn green" id="btn-buy" style="left:calc(994*var(--u));top:calc(756*var(--u));width:calc(218*var(--u));height:calc(52*var(--u));font-size:calc(24*var(--u))">嚴肅結帳</button>
+
+    <h2 class="t title" style="--x:120;--y:999">活動優惠</h2>
+    <a class="a img" href="index.html#all" style="--x:118;--y:1054;--w:766;--h:292" data-img="images/banner-explore.png"></a>
+    <a class="a img" href="product.html?id=06" style="--x:898;--y:1054;--w:426;--h:290" data-img="images/banner-golden.png"></a>
+
+    <div id="site-nav"></div>
+  </main>
+
+  <!-- 手機版（內容由 js/mobile-inner.js 產生） -->
+  <main class="mstage" id="mstage" data-page="product"></main>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product.js"></script>
+  <script src="js/mobile-inner.js"></script>
+</body>
+</html>

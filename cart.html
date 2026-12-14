@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>購物車｜三位一體♡藥理循環</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <!-- 手機版開關：寬度 ≤ 1023px（或網址加 ?mobile）就加上 is-m。斷點要和 js/mobile-inner.js 的 BREAKPOINT 一致 -->
+  <script>
+    if (matchMedia("(max-width:1023px)").matches || /[?&]mobile\b/.test(location.search)) document.documentElement.classList.add("is-m");
+  </script>
+</head>
+<body>
+  <!-- 設計稿 1440 x 2380（5 件商品時）；商品增減時高度會自動延伸 -->
+  <main class="stage" id="stage" style="--H:2380">
+    <div id="site-footer"></div>
+    <h2 class="t title" style="--x:151;--y:188">購物車</h2>
+
+    <div class="cart-frame wood-img img nofx" id="cart-frame" data-img="images/frame-wood.png"
+         style="background:var(--cream);border:calc(14*var(--u)) solid #6b3a1e;box-shadow:inset 0 0 0 calc(3*var(--u)) #a3622f"></div>
+    <div class="cart-paper" id="cart-paper"><div class="cart-list" id="cart-list"></div></div>
+
+    <div id="site-nav"></div>
+  </main>
+
+  <!-- 手機版（內容由 js/mobile-inner.js 產生） -->
+  <main class="mstage" id="mstage" data-page="cart"></main>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/mobile-inner.js"></script>
+</body>
+</html>
