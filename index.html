@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三位一體♡藥理循環</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <!-- 手機版開關：寬度 ≤ 1023px（或網址加 ?mobile）就加上 is-m，避免畫面先閃一下電腦版。斷點要和 js/mobile.js 的 BREAKPOINT 一致 -->
+    <link rel="preload" as="image" href="images/動畫3/Pre-comp_1_poster.webp">
+  <style>
+    html.cl-pre #stage{visibility:hidden}
+    /* 一開始就先放「窗簾閉合」的底圖（影片第一格），影片載好後由 js/curtain.js 接手 */
+    html.cl-pre #intro-curtain{visibility:visible;background:url("images/動畫/Pre-comp_1_poster.webp") no-repeat;background-size:calc(1569.33 * var(--u)) auto;background-position:calc(-64.67 * var(--u)) 0}
+  </style>
+  <script>
+    /* 載入動畫：頁面先藏起來，等窗簾畫好才露出（js/curtain.js 會拿掉 cl-pre；8 秒保險） */
+    (function(d){ if (!d.classList.contains("is-m")) { d.classList.add("cl-pre"); setTimeout(function(){ d.classList.remove("cl-pre"); }, 8000); } })(document.documentElement);
+  </script>
+  <style>
+    /* 優惠商品價格：深紅（原本被 .deal-name 的黑色蓋掉） */
+    .deal-name.red { color: var(--red); }
+    .ribbon-anim { pointer-events: none; }
+    .ribbon-anim svg { display: block; }
+    /* 圖片拉伸填滿 Figma 的框（框的邊不會被裁掉） */
+    .img.fill { background-size: 100% 100%; }
+    /* 開場窗簾動畫（蓋在最上層，播完淡出） */
+    #intro-curtain { z-index: 50; pointer-events: none; transition: opacity .5s; }
+    #intro-curtain.done { opacity: 0; }
+  </style>
+</head>
+<body>
+  <!-- 設計稿 1440 x 4800（首頁）。每個元素的 --x --y --w --h 都是 Figma 上的 px。
+       圖片放進 images/，檔名就是各元素 data-img 的路徑。 -->
+  <main class="stage" id="stage" style="--H:4800">
+
+    <!-- 背景絲帶、展示櫃 -->
+    <div class="a img nofx" style="--x:-759;--y:2264;--w:2297;--h:2945" data-img="images/商品框/大絲帶.png"></div>
+    <div class="a img" id="all" style="--x:297;--y:2445;--w:840;--h:2042" data-img="images/商品框/大衣櫃進化.png"></div>
+
+    <!-- 展示櫃底部三個角色 -->
+    <div class="a img contain" style="--x:560.5;--y:4171.5;--w:309;--h:309;--r:11.89deg" data-img="images/鼻嘎/小受.png"></div>
+    <div class="a img contain" style="--x:715;--y:4165;--w:366;--h:366" data-img="images/鼻嘎/小三.png"></div>
+    <div class="a img contain" style="--x:362.3;--y:4170.4;--w:321;--h:321;--r:-22.54deg" data-img="images/鼻嘎/小佑.png"></div>
+
+    <!-- 活動優惠：展開書本 -->
+    <div class="a img" style="--x:120;--y:951;--w:1200;--h:620" data-img="images/商品框/大書書.png"></div>
+
+    <!-- 神秘藥水區（展示櫃第 1~2 層） -->
+    <a class="a img contain hover-lift" href="product.html?id=04" style="--x:911;--y:2773;--w:146;--h:146" data-img="images/商品/p04.png" title="老花藥"></a>
+    <a class="a img contain hover-lift" href="product.html?id=05" style="--x:911;--y:3014;--w:146;--h:146;--sx:-1" data-img="images/商品/p05.png" title="縮小藥"></a>
+
+    <!-- 展示絲帶 -->
+    <div class="a img nofx" style="--x:-556;--y:1606;--w:2331;--h:374" data-img="images/商品框/小絲帶.png"></div>
+
+    <!-- 頁尾裝飾底圖 -->
+    <div class="a img nofx" style="--x:-1;--y:4320;--w:1441;--h:480" data-img="images/按鈕/footer.png"></div>
+
+    <!-- 優惠商品：底色 -->
+    <a class="a deal-bg" href="product.html?id=03" style="--x:1050;--y:2197;--w:264;--h:157"></a>
+    <a class="a deal-bg" href="product.html?id=02" style="--x:1052;--y:2004;--w:260;--h:144"></a>
+    <a class="a deal-bg" href="product.html?id=06" style="--x:758;--y:2201;--w:244;--h:153"></a>
+    <div class="a img fill" style="--x:738;--y:2193;--w:283;--h:170" data-img="images/商品框/小商品框1.png"></div>
+
+    <!-- 主視覺：藥鋪插畫 -->
+    <div class="a img" style="--x:150;--y:0;--w:1138;--h:810" data-img="images/封面/主視覺.png"></div>
+
+    <!-- 區塊標題 -->
+    <h2 class="t title" style="--x:656;--y:863">活動優惠</h2>
+    <h2 class="t title" id="new" style="--x:656;--y:1928">優惠商品</h2>
+    <h2 class="t title" style="--x:654;--y:2565">所有商品</h2>
+
+    <!-- 主視覺：品牌吊牌 -->
+    <div class="a img nofx" style="--x:95;--y:0;--w:1250;--h:364;background-size:100% 230.8%;background-position:0 -0.02%" data-img="images/封面/招牌.png"></div>
+
+    <!-- ===== 優惠商品 ===== -->
+    <a class="a deal-bg" href="product.html?id=05" style="--x:152;--y:2007;--w:566;--h:341"></a>
+    <a class="a deal-bg" href="product.html?id=01" style="--x:758;--y:1998;--w:244;--h:162"></a>
+    <div class="a img fill" style="--x:746;--y:1996;--w:267;--h:164" data-img="images/商品框/小商品框2.png"></div>
+    <div class="a img fill" style="--x:1043;--y:2193;--w:277;--h:170" data-img="images/商品框/小商品框2.png"></div>
+    <div class="a img fill" style="--x:128;--y:1989;--w:601;--h:380" data-img="images/商品框/大商品框.png"></div>
+    <div class="a img fill" style="--x:1043;--y:2002;--w:276;--h:153" data-img="images/商品框/小商品框1.png"></div>
+
+    <!-- 商品圖片 -->
+    <a class="a img contain" href="product.html?id=01" style="--x:779;--y:2041;--w:85;--h:84" data-img="images/商品/p01.png"></a>
+    <a class="a img contain" href="product.html?id=06" style="--x:774;--y:2227;--w:101;--h:100" data-img="images/商品/p06.png"></a>
+    <a class="a img contain" href="product.html?id=05" style="--x:185;--y:2060;--w:230;--h:231" data-img="images/商品/p05.png"></a>
+    <a class="a img contain" href="product.html?id=03" style="--x:1082;--y:2236;--w:86;--h:94" data-img="images/商品/p03.png"></a>
+    <a class="a img contain" href="product.html?id=02" style="--x:1082;--y:2043;--w:74;--h:81" data-img="images/商品/p02.png"></a>
+
+    <!-- 文字：黃金瓦仔 -->
+    <a class="t deal-name s20" href="product.html?id=06" style="--x:878;--y:2231">黃金瓦仔</a>
+    <a class="t deal-name s20 red" href="product.html?id=06" style="--x:878;--y:2256">$88,887</a>
+    <a class="t wrap deal-desc lh28" href="product.html?id=06" style="--x:879;--y:2275;--w:121">傳說中的黃金瓦仔。</a>
+    <!-- 人生重來藥 -->
+    <a class="t deal-name s20" href="product.html?id=01" style="--x:878;--y:2033">人生重來藥</a>
+    <a class="t deal-name s20 red" href="product.html?id=01" style="--x:878;--y:2062">$人生無價</a>
+    <a class="t wrap deal-desc lh16" href="product.html?id=01" style="--x:879;--y:2088;--w:106">吃了人生重來藥，還是好想睡。</a>
+    <!-- 縮小藥 -->
+    <a class="t deal-name s24" href="product.html?id=05" style="--x:444;--y:2057">縮小藥</a>
+    <a class="t deal-name s24 red" href="product.html?id=05" style="--x:446;--y:2094">$123,456</a>
+    <a class="t wrap deal-desc lh28" href="product.html?id=05" style="--x:444;--y:2126;--w:165">一口吞下縮小藥，世界瞬間變超大，連路過的螞蟻都對我冷笑，真是有夠荒謬。</a>
+    <!-- 俐三的血 -->
+    <a class="t deal-name s20" href="product.html?id=02" style="--x:1179;--y:2029">俐三的血</a>
+    <a class="t deal-name s20 red" href="product.html?id=02" style="--x:1179;--y:2054">$67,000</a>
+    <a class="t wrap deal-desc lh16" href="product.html?id=02" style="--x:1179;--y:2078;--w:97">喝了俐三的血，居然開始想做專題。</a>
+    <!-- 爆肝藥 -->
+    <a class="t deal-name s20" href="product.html?id=03" style="--x:1180;--y:2231">爆肝藥</a>
+    <a class="t deal-name s20 red" href="product.html?id=03" style="--x:1179;--y:2256">$49,900</a>
+    <a class="t wrap deal-desc lh16" href="product.html?id=03" style="--x:1180;--y:2283;--w:97">吃了爆肝藥，今晚通宵交專題！</a>
+
+    <!-- 主視覺：布幕（左右）與選單拉繩 -->
+    <div class="a img nofx" style="--x:1251;--y:0;--w:1176;--h:817;--sx:-1" data-img="images/按鈕/窗簾.png"></div>
+    <div class="a img nofx" style="--x:-960;--y:0;--w:1177;--h:817" data-img="images/按鈕/窗簾.png"></div>
+    <button class="rope img nofx" id="rope" aria-label="開啟選單" style="left:calc(1102*var(--u))" data-img="images/按鈕/繩子.png"></button>
+
+    <!-- 活動優惠橫幅（略為傾斜） -->
+    <a class="a img contain nofx hover-lift" href="product.html?id=11" style="--x:212.4;--y:1018.3;--w:749.3;--h:286;--r:-5.18deg" data-img="images/按鈕/長banner.png"></a>
+    <a class="a img contain nofx hover-lift" href="product.html?id=06" style="--x:870.3;--y:1181.5;--w:344.1;--h:234.3;--r:7.16deg" data-img="images/按鈕/小banner.png"></a>
+
+    <!-- 展示絲帶上的三個角色（Lottie 動畫，設定在 js/ribbon.js；絲帶本身仍是上方的 home-ribbon.png） -->
+    <div class="a ribbon-anim" id="ribbon-1" style="--x:0;--y:1626;--w:1440;--h:288"></div>
+    <div class="a ribbon-anim" id="ribbon-2" style="--x:0;--y:1626;--w:1440;--h:288"></div>
+    <div class="a ribbon-anim" id="ribbon-3" style="--x:0;--y:1626;--w:1440;--h:288"></div>
+
+    <!-- ===== 所有商品：展示櫃（連結對應 product.html?id=） ===== -->
+    <!-- 第 1 層：神秘藥水區 -->
+    <a class="a img contain hover-lift" href="product.html?id=01" style="--x:377;--y:2729;--w:170;--h:170;--r:-1.97deg" data-img="images/商品/p01.png" title="人生重來藥"></a>
+    <a class="a img contain hover-lift" href="product.html?id=12" style="--x:644;--y:2773;--w:146;--h:146" data-img="images/商品/p12.png" title="小受的藥（抑制劑）"></a>
+    <!-- 第 2 層 -->
+    <a class="a img contain hover-lift" href="product.html?id=13" style="--x:404;--y:3008;--w:146;--h:146" data-img="images/商品/p13.png" title="美好的藥"></a>
+    <a class="a img contain hover-lift" href="product.html?id=03" style="--x:652;--y:3028;--w:146;--h:146" data-img="images/商品/p03.png" title="爆肝藥"></a>
+    <!-- 第 3 層：包裝商品 -->
+    <a class="a img contain hover-lift" href="product.html?id=14" style="--x:385.1;--y:3224.8;--w:138;--h:184;--r:20deg" data-img="images/商品/p14.png" title="陳受思的歌單盲抽"></a>
+    <a class="a img contain hover-lift" href="product.html?id=15" style="--x:648.1;--y:3224.8;--w:138;--h:184;--r:20deg" data-img="images/商品/p15.png" title="陳婕yo的手寫罵倒盲抽"></a>
+    <a class="a img contain hover-lift" href="product.html?id=17" style="--x:907.1;--y:3218.8;--w:138;--h:184;--r:20deg" data-img="images/商品/p17.png" title="陳受思的Q毛盲抽"></a>
+    <!-- 第 4 層：趣味商品 -->
+    <a class="a img contain hover-lift" href="product.html?id=11" style="--x:389;--y:3514;--w:146;--h:146" data-img="images/商品/p11.png" title="婕哥不藥"></a>
+    <a class="a img contain hover-lift" href="product.html?id=09" style="--x:644;--y:3514;--w:146;--h:146" data-img="images/商品/p09.png" title="陳婕yo的專題作業"></a>
+    <a class="a img contain hover-lift" href="product.html?id=10" style="--x:893;--y:3496;--w:181;--h:181" data-img="images/商品/p10.png" title="陳婕yo雨傘上的雨水"></a>
+    <!-- 第 5 層：盲抽商品 -->
+    <a class="a img contain hover-lift" href="product.html?id=06" style="--x:389;--y:3769;--w:146;--h:146" data-img="images/商品/p06.png" title="黃金瓦仔"></a>
+    <a class="a img contain hover-lift" href="product.html?id=02" style="--x:631;--y:3778;--w:146;--h:146" data-img="images/商品/p02.png" title="俐三的血"></a>
+    <a class="a img contain hover-lift" href="product.html?id=16" style="--x:884.4;--y:3747.4;--w:183;--h:183;--r:12.3deg" data-img="images/商品/p16.png" title="陳俐三的醜照盲抽"></a>
+    <!-- 第 6 層 -->
+    <a class="a img contain hover-lift" href="product.html?id=18" style="--x:392.9;--y:3977.4;--w:141;--h:188;--r:20deg" data-img="images/商品/p18.png" title="三位一體手寫簽名盲抽"></a>
+    <a class="a img contain hover-lift" href="product.html?id=08" style="--x:533;--y:3953;--w:378;--h:378" data-img="images/商品/p08.png" title="陳受思衣服上的米粒"></a>
+    <a class="a img contain hover-lift" href="product.html?id=07" style="--x:821;--y:3985;--w:298;--h:186" data-img="images/商品/p07.png" title="陳俐三的ASMR"></a>
+
+    <div id="site-footer" data-variant="home"></div>
+
+    <!-- 開場窗簾動畫（js/curtain.js） -->
+    <div class="a" id="intro-curtain" style="--x:0;--y:0;--w:1440;--h:1012.5"></div>
+  </main>
+
+  <!-- 手機版首頁（內容由 js/mobile.js 產生） -->
+  <main class="mstage" id="mstage"></main>
+   <script src="js/curtain.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/mobile.js"></script>
+  <!-- 絲帶角色動畫：lottie-web（含 expressions 版本）+ 動畫資料 + 設定 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="js/ribbon-data.js"></script>
+  <script src="js/ribbon.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>
