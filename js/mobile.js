@@ -14,8 +14,8 @@ const MOBILE_IMG = {
   curtain:  "images/按鈕/窗簾.png",
   rope:     "images/按鈕/繩子.png",
   book:     "images/商品框/大書書.png",
-  explore:  "images/按鈕/長banner.png",   // 趣味商品探索
-  limited:  "images/按鈕/小banner.png",   // 黃金瓦仔限時優惠
+  explore:  "images/按鈕/長banner.PNG",   // 趣味商品探索
+  limited:  "images/按鈕/小banner.PNG",   // 黃金瓦仔限時優惠
   ribbon:   "images/商品框/小絲帶.png",    // 活動優惠下方的紫色絲帶（三個角色上面那條），自己一張圖，大小 639×530
   bigRibbon:"images/商品框/大絲帶.png",    // 藥櫃後面的大背景絲帶（和上面那條不共用）
   cabinet:  "images/商品框/大衣櫃進化.png",

@@ -27,7 +27,8 @@ const CHECKOUT_SETTINGS = {
     "17": { count: 10, hidden: 10 },   // 陳受思的Q毛盲抽（第 10 張是隱藏款）
     "18": { count: 6 },                // 三位一體手寫簽名盲抽
   },
-  img: (id, n) => `images/商品/p${id}-${n}.png`,      // 盲抽結果圖
+  upperExt: ["18-4"],     // 副檔名是大寫 .PNG 的盲抽圖（編號寫成「商品-第幾張」）；GitHub 區分大小寫，要和真實檔名一樣
+  img: (id, n) => `images/商品/p${id}-${n}.${CHECKOUT_SETTINGS.upperExt.indexOf(id + "-" + n) >= 0 ? "PNG" : "png"}`,      // 盲抽結果圖
   boxImg: (id) => (typeof productImg === "function" ? productImg(id) : `images/商品/p${id}.png`),   // 開之前的圖
   /* 自己的音效檔（留空 "" 就用內建合成音效）：load 加載、next 切換、tick 搖、open 開、hidden 隱藏款、bounce 開完再點 */
   sfx: { load: "", next: "", tick: "", open: "", hidden: "", bounce: "" },

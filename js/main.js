@@ -36,7 +36,7 @@ function renderMenu() {
   const m = document.createElement("div");
   m.innerHTML = `
     <div class="menu-mask" id="menu-mask"></div>
-    <nav class="menu img nofx" id="menu" data-img="images/按鈕/窗簾(壓暗).png">
+    <nav class="menu img nofx" id="menu" data-img="images/按鈕/窗簾(壓暗).PNG">
       <a href="index.html#new"      style="top:calc(90 * var(--u))">新品</a>
       <a href="pharmacist.html?id=cheng3" style="top:calc(207 * var(--u))">關於我們</a>
       <a href="index.html#all"      style="top:calc(324 * var(--u))">所有商品</a>

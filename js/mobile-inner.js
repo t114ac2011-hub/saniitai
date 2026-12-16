@@ -13,8 +13,8 @@ const IMG = {
   rope:    "images/按鈕/繩子.png",
   footer:  "images/按鈕/footer.png",
   pbg:     "images/product-bg.png",      // 商品圖的底圖
-  explore: "images/按鈕/長banner.png",    // 趣味商品探索
-  limited: "images/按鈕/小banner.png",    // 黃金瓦仔限時優惠
+  explore: "images/按鈕/長banner.PNG",    // 趣味商品探索
+  limited: "images/按鈕/小banner.PNG",    // 黃金瓦仔限時優惠
   btnAdd:  "",                           // 「加入購物車」按鈕圖片（沒有就用 CSS 做的按鈕）
   btnBuy:  "",                           // 「嚴肅結帳」按鈕圖片
 };
