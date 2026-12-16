@@ -1,11 +1,8 @@
 /* 購物車
    - 資料存在 sessionStorage("cart")（只在這個分頁有效，關掉網頁就清空），格式 [{id:"16", qty:1}, ...]
-   - 第一次打開（還沒加過任何商品）會放入 Figma 設計稿上的 5 件範例商品 */
+   - 第一次打開（還沒加過任何商品）購物車是空的 */
 (function () {
-  const DEFAULT = [
-    { id: "16", qty: 1 }, { id: "08", qty: 1 }, { id: "11", qty: 1 },
-    { id: "17", qty: 3 }, { id: "18", qty: 1 },
-  ];
+  const DEFAULT = [];   // 預設是空的（要放範例商品的話，寫成 [{ id: "16", qty: 1 }, ...]）
   let cart;
   try { cart = JSON.parse(sessionStorage.getItem("cart")); } catch (e) {}
   if (!Array.isArray(cart)) cart = DEFAULT;

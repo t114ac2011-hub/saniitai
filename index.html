@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>三位一體♡藥理循環</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/mobile.css">
   <!-- 手機版開關：寬度 ≤ 1023px（或網址加 ?mobile）就加上 is-m，避免畫面先閃一下電腦版。斷點要和 js/mobile.js 的 BREAKPOINT 一致 -->
-    <link rel="preload" as="image" href="images/動畫3/Pre-comp_1_poster.webp">
+  <script>
+    if (matchMedia("(max-width:1023px)").matches || /[?&]mobile\b/.test(location.search)) document.documentElement.classList.add("is-m");
+  </script>
+  <link rel="preload" as="image" href="images/動畫3/Pre-comp_1_poster.webp" media="(min-width:1024px)">
+  <link rel="preload" as="image" href="images/動畫4/curtaininphone_poster.webp" media="(max-width:1023px)">
   <style>
-    html.cl-pre #stage{visibility:hidden}
+    html.cl-pre #stage, html.cl-pre #mstage{visibility:hidden}
+    /* 手機版：一開始先放「窗簾閉合」的底圖（手機版影片第一格） */
+   html.is-m.cl-pre body::before{content:"";position:absolute;left:0;right:0;margin:0 auto;top:0;width:min(100vw,560px);height:calc(333 * var(--m));background:url("images/動畫4/curtaininphone_poster.webp") no-repeat 0 calc(4 * var(--m)) / 100% calc(274.2 * var(--m));z-index:50}
     /* 一開始就先放「窗簾閉合」的底圖（影片第一格），影片載好後由 js/curtain.js 接手 */
-    html.cl-pre #intro-curtain{visibility:visible;background:url("images/動畫/Pre-comp_1_poster.webp") no-repeat;background-size:calc(1569.33 * var(--u)) auto;background-position:calc(-64.67 * var(--u)) 0}
+    html:not(.is-m).cl-pre #intro-curtain{visibility:visible;background:url("images/動畫3/Pre-comp_1_poster.webp") no-repeat;background-size:calc(1569.33 * var(--u)) auto;background-position:calc(-64.67 * var(--u)) 0}
   </style>
   <script>
     /* 載入動畫：頁面先藏起來，等窗簾畫好才露出（js/curtain.js 會拿掉 cl-pre；8 秒保險） */
-    (function(d){ if (!d.classList.contains("is-m")) { d.classList.add("cl-pre"); setTimeout(function(){ d.classList.remove("cl-pre"); }, 8000); } })(document.documentElement);
+    (function(d){ d.classList.add("cl-pre"); setTimeout(function(){ d.classList.remove("cl-pre"); }, 8000); })(document.documentElement);
   </script>
   <style>
     /* 優惠商品價格：深紅（原本被 .deal-name 的黑色蓋掉） */
@@ -164,5 +166,6 @@
   <script src="js/ribbon-data.js"></script>
   <script src="js/ribbon.js"></script>
   <script src="js/effects.js"></script>
+  <script src="js/bgm.js"></script>
 </body>
 </html>

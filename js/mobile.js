@@ -16,8 +16,8 @@ const MOBILE_IMG = {
   book:     "images/商品框/大書書.png",
   explore:  "images/按鈕/長banner.png",   // 趣味商品探索
   limited:  "images/按鈕/小banner.png",   // 黃金瓦仔限時優惠
-  ribbon:   "images/商品框/小絲帶.png",    // 活動優惠下方的緞帶
-  bigRibbon:"images/商品框/大絲帶.png",    // 藥櫃後面的大背景
+  ribbon:   "images/商品框/小絲帶.png",    // 活動優惠下方的紫色絲帶（三個角色上面那條），自己一張圖，大小 639×530
+  bigRibbon:"images/商品框/大絲帶.png",    // 藥櫃後面的大背景絲帶（和上面那條不共用）
   cabinet:  "images/商品框/大衣櫃進化.png",
   footer:   "images/按鈕/footer.png",
   si:       "images/鼻嘎/小受.png",
@@ -25,14 +25,19 @@ const MOBILE_IMG = {
   you:      "images/鼻嘎/小佑.png",
 };
 
+/* 絲帶上下微調（單位：設計稿 px，負數 = 往上、正數 = 往下） */
+const RIBBON_DY = -180;      // 活動優惠下方的紫色絲帶
+const BIG_RIBBON_DY = -40;  // 藥櫃後面的大絲帶
+
 (function () {
-  /* 優惠商品：[id, 大卡片?, 圖片 left, top, w, h, 說明文字（不填就用商品資料的）]（Figma 的 px，在 76 或 96 的方框內） */
+  /* 優惠商品：[id, 名稱字級, 圖片 left, top, w, h, 說明文字（不填就用商品資料的）]
+     （Figma 的 px；圖片都放在 96×96 的方框內，五張卡片一樣大） */
   const DEALS = [
-    ["05", true, 7.68, 7.5, 80.649, 81],
-    ["01", false, 7.5, 7.86, 61, 60.282],
-    ["02", false, 10.14, 7.5, 55.728, 61],
-    ["06", false, 7.5, 7.8, 61, 60.396, "傳說中的黃金瓦仔。"],   // 最後一項：Figma 上的短版說明
-    ["03", false, 10.1, 7.5, 55.809, 61],
+    ["05", 16, 8, 8, 80.649, 81],
+    ["01", 16, 8, 13, 81, 80.047],
+    ["02", 16, 8, 16, 71, 77],
+    ["06", 17, 6, 6, 84, 83, "傳說中的黃金瓦仔。"],   // Figma 上的短版說明
+    ["03", 17, 11, 12, 74.106, 81],
   ];
 
   /* 所有商品（藥櫃）：[id, x, y, w, h, 旋轉角度, 水平翻轉?]；旋轉的已換算成「未旋轉時的左上角」 */
@@ -64,12 +69,12 @@ const MOBILE_IMG = {
 
   function build() {
     const I = MOBILE_IMG;
-    const deals = DEALS.map(([id, big, x, y, w, h, desc]) => {
+    const deals = DEALS.map(([id, fs, x, y, w, h, desc]) => {
       const p = PRODUCTS[id];
-      return `<a class="m-deal ${big ? "big" : ""}" href="product.html?id=${id}">
+      return `<a class="m-deal" href="product.html?id=${id}">
         <div class="m-deal-in">
           <div class="m-deal-pic"><div class="m-a img contain nofx" style="${st({ x, y, w, h })}" data-img="${pimg(id)}"></div></div>
-          <div class="m-deal-txt"><b>${p.name}</b><em>${p.priceText}</em><span>${desc || p.desc}</span></div>
+          <div class="m-deal-txt"><div class="row"><b style="font-size:calc(${fs} * var(--m))">${p.name}</b><em>${p.priceText}</em></div><span>${desc || p.desc}</span></div>
         </div></a>`;
     }).join("");
 
@@ -89,18 +94,19 @@ const MOBILE_IMG = {
     <div class="m-navline"></div>
 
     <section class="m-sec-act" id="m-act">
-      ${title("活動優惠")}
-      <div class="m-book">
-        <div class="m-a img nofx fit-fill" style="${st({ x: 0, y: 3, w: 354, h: 182.9 })}" data-img="${I.book}"></div>
-        <a class="m-a img nofx fit-fill" href="#m-all" style="${st({ x: 22, y: 32, w: 308.699, h: 117.852 })}" data-img="${I.explore}"></a>
-      </div>
-      <div class="m-limited"><a href="product.html?id=06"><div class="img nofx fit-fill" style="background-size:100% 100%" data-img="${I.limited}"></div></a></div>
-      <div class="m-ribbon">
-        <div class="m-a img nofx fit-cover" style="${st({ x: 0, y: 0, w: 432, h: 126 })}" data-img="${I.ribbon}"></div>
-        <div class="m-a img nofx" style="${st({ x: 58, y: 25, w: 58, h: 58 })}" data-img="${I.you}"></div>
-        <div class="m-a img nofx" style="${st({ x: 150, y: 32, w: 62, h: 62 })}" data-img="${I.si}"></div>
-        <div class="m-a img nofx" style="${st({ x: 230, y: 25, w: 51, h: 51 })}" data-img="${I.san}"></div>
-      </div>
+      <div class="m-title act"><i></i><h2>活動優惠</h2><i></i></div>
+      <div class="m-a img nofx fit-cover" style="${st({ x: -56, y: 94, w: 500, h: 258 })}" data-img="${I.book}"></div>
+      <a class="m-a img nofx fit-fill" href="#m-all" style="${st({ x: 7.376, y: 121.627, w: 249.761, h: 95.351, r: "-3.07deg" })}" data-img="${I.explore}"></a>
+      <a class="m-a img nofx fit-fill" href="product.html?id=06" style="${st({ x: 217.196, y: 176.387, w: 162.443, h: 110.584, r: "5.63deg" })}" data-img="${I.limited}"></a>
+      <!-- 紫色絲帶：放在三個角色「前面」（程式碼順序在前 = 畫面在下），所以角色和動畫會蓋在絲帶上面 -->
+      <div class="m-a img nofx m-ribbonimg" style="${st({ x: -146, y: 356 + RIBBON_DY, w: 639, h: 530 })};background-size:100% 100%;background-position:0 0" data-img="${I.ribbon}"></div>
+      <!-- 三個角色：靜態圖是備用（動畫載入成功後 js/ribbon.js 會把它藏起來），上面的 #mribbon-N 是 Lottie 動畫容器 -->
+      <div class="m-a img nofx" id="m-char-3" style="${st({ x: 36, y: 384, w: 72, h: 71 })}" data-img="${I.you}"></div>
+      <div class="m-a img nofx" id="m-char-1" style="${st({ x: 150, y: 393, w: 76, h: 76 })}" data-img="${I.si}"></div>
+      <div class="m-a img nofx" id="m-char-2" style="${st({ x: 248, y: 384, w: 63, h: 63 })}" data-img="${I.san}"></div>
+      <div class="m-a ribbon-anim" id="mribbon-1" style="${st({ x: 0, y: 0, w: 390, h: 0 })}"></div>
+      <div class="m-a ribbon-anim" id="mribbon-2" style="${st({ x: 0, y: 0, w: 390, h: 0 })}"></div>
+      <div class="m-a ribbon-anim" id="mribbon-3" style="${st({ x: 0, y: 0, w: 390, h: 0 })}"></div>
     </section>
 
     <section class="m-sec-new" id="m-new">
@@ -111,7 +117,7 @@ const MOBILE_IMG = {
     <section class="m-sec-all" id="m-all">
       ${title("所有商品")}
       <div class="m-cabinet">
-        <div class="m-a img nofx fit-cover" style="${st({ x: -353.55, y: -106.68, w: 898.38, h: 1114.074 })}" data-img="${I.bigRibbon}"></div>
+        <div class="m-a img nofx fit-cover" style="${st({ x: -353.55, y: -106.68 + BIG_RIBBON_DY, w: 898.38, h: 1114.074 })}" data-img="${I.bigRibbon}"></div>
         <div class="m-a img nofx fit-fill" style="${st({ x: 21.12, y: 8, w: 347.76, h: 845.388 })}" data-img="${I.cabinet}"></div>
         <div class="m-a img nofx" style="${st({ x: 130.218, y: 722.778, w: 127.926, h: 127.926, r: "11.89deg" })}" data-img="${I.si}"></div>
         <div class="m-a img nofx" style="${st({ x: 194.17, y: 720.08, w: 151.524, h: 151.524 })}" data-img="${I.san}"></div>

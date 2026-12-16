@@ -10,6 +10,7 @@
        03 爆肝藥      → 顯示 404 error
        13 美好的藥    → 整個網頁慢慢變暗、再變亮，然後恢復
    其他商品照常跳到商品頁。
+   ★ 結帳開箱畫面（js/checkout.js）會透過 window.FX.run(商品編號) 重複使用這裡的特效，每次點都會觸發。
    ★ 每個商品的特效只會播「一次」：播過之後再按，就照常跳到商品頁。
      （記錄存在這個分頁裡，關掉網頁就重來；想馬上重測：網址後面加 ?fxreset）
    ★ 想改時間 / 想讓某個商品照常跳頁：改下面 EFFECTS。
@@ -46,7 +47,8 @@
     .img.contain[href]:active { filter: drop-shadow(0 0 8px #fff3c4) drop-shadow(0 0 22px #ffd36b) brightness(1.15); }
 
     /* 整站特效 */
-    .stage, .mstage { transition: transform .9s ease, filter .9s ease; will-change: transform, filter; }
+    .stage, .mstage, .ck-ov { transition: transform .9s ease, filter .9s ease; will-change: transform, filter; }
+    body.ck-open #fx-haze { z-index: 70; }
     /* 縮小藥：縮小 + 一下清楚一下模糊（每 1.25 秒一輪，共 4 輪 = 5 秒） */
     .fx-shrink { transform: scale(.72); animation: fx-pulse 1.25s ease-in-out 4; }
     /* 俐三的血：更模糊的清楚/模糊交替 + 左右微晃動（0.625 秒一輪，共 8 輪 = 5 秒） */
@@ -86,8 +88,8 @@
                  background: #0b0f12; color: #eae1cc; font-family: var(--f7, serif); opacity: 0; transition: opacity .35s; }
     #fx-reload.on { display: flex; }
     #fx-reload.show { opacity: 1; }
-    #fx-reload .t1 { font-size: 4vw; letter-spacing: .15em; }
-    #fx-reload .bar { width: 30vw; height: .6vw; margin-top: 2.5vw; border: 1px solid #eae1cc; }
+    #fx-reload .t1 { font-size: clamp(26px, 4vw, 60px); letter-spacing: .15em; }
+    #fx-reload .bar { width: clamp(180px, 30vw, 460px); height: clamp(6px, .6vw, 10px); margin-top: clamp(16px, 2.5vw, 36px); border: 1px solid #eae1cc; }
     #fx-reload .bar i { display: block; height: 100%; width: 0; background: #ffd36b; }
     #fx-reload.show .bar i { animation: fx-bar 1.5s ease-in-out forwards; }
     @keyframes fx-bar { to { width: 100%; } }
@@ -95,9 +97,9 @@
     #fx-404 { position: fixed; inset: 0; z-index: 90; display: none; flex-direction: column; align-items: center; justify-content: center;
               background: #0b0f12; color: #e8eef2; font-family: "Courier New", monospace; text-align: center; }
     #fx-404.on { display: flex; }
-    #fx-404 .code { font-size: 14vw; line-height: 1; font-weight: 700; letter-spacing: .05em; }
-    #fx-404 .msg  { font-size: 2vw; margin-top: 1.5vw; opacity: .8; }
-    #fx-404 button { margin-top: 3vw; padding: .8vw 2.4vw; font-size: 1.6vw; color: #e8eef2; border: 2px solid #e8eef2; background: none; font-family: inherit; }
+    #fx-404 .code { font-size: clamp(72px, 14vw, 200px); line-height: 1; font-weight: 700; letter-spacing: .05em; }
+    #fx-404 .msg  { font-size: clamp(13px, 2vw, 30px); margin-top: clamp(10px, 1.5vw, 22px); opacity: .8; padding: 0 6vw; }
+    #fx-404 button { margin-top: clamp(20px, 3vw, 44px); padding: clamp(8px, .8vw, 12px) clamp(20px, 2.4vw, 36px); font-size: clamp(14px, 1.6vw, 24px); color: #e8eef2; border: 2px solid #e8eef2; background: none; font-family: inherit; }
     #fx-404 button:hover { background: #e8eef2; color: #0b0f12; }
   `;
   document.head.appendChild(css);
@@ -138,37 +140,49 @@
   let busy = false;
 
   // 縮小時以「目前看到的畫面中心」為中心
-  function setOrigin() {
+  function setOrigin(T) {
+    if (T !== stage) { T.style.transformOrigin = "50% 50%"; return; }   // 開箱畫面（固定在視窗上）：以畫面中心縮放
     const y = window.scrollY + innerHeight / 2 - stage.offsetTop;
     stage.style.transformOrigin = `50% ${y}px`;
   }
 
-  function hold(cls, ms, withHaze) {
+  function hold(T, cls, ms, withHaze) {
     busy = true;
-    setOrigin();
-    stage.classList.add(cls);
+    setOrigin(T);
+    T.classList.add(cls);
     if (withHaze) haze.classList.add("pulse");
     setTimeout(() => {
-      stage.classList.remove(cls);
+      T.classList.remove(cls);
       haze.classList.remove("pulse");
       setTimeout(() => { busy = false; }, 950); // 等恢復動畫跑完
     }, ms);
   }
 
   const RUN = {
-    shrink:   (fx) => hold("fx-shrink", fx.hold, true),
-    blur:     (fx) => hold("fx-blur", fx.hold, true),
-    dim:      (fx) => { busy = true; stage.classList.add("fx-dim"); setTimeout(() => { stage.classList.remove("fx-dim"); busy = false; }, fx.hold); },
-    flash:    (fx) => {
+    // 參數：fx 設定、T 要套用特效的元素（首頁是 #stage / #mstage；開箱畫面是 .ck-ov）、o 選項
+    shrink:   (fx, T) => hold(T, "fx-shrink", fx.hold, true),
+    blur:     (fx, T) => hold(T, "fx-blur", fx.hold, true),
+    dim:      (fx, T) => { busy = true; T.classList.add("fx-dim"); setTimeout(() => { T.classList.remove("fx-dim"); busy = false; }, fx.hold); },
+    flash:    (fx, T) => {
       busy = true;
-      stage.classList.add("fx-flash"); flash.classList.add("on");
-      setTimeout(() => { stage.classList.remove("fx-flash"); flash.classList.remove("on"); busy = false; }, fx.hold);
+      T.classList.add("fx-flash"); flash.classList.add("on");
+      setTimeout(() => { T.classList.remove("fx-flash"); flash.classList.remove("on"); busy = false; }, fx.hold);
     },
-    reload:   (fx) => {
+    reload:   (fx, T, o) => {
       busy = true;
+      const t1 = rl.querySelector(".t1"), bar = rl.querySelector(".bar");
+      t1.textContent = "人生重來中…"; bar.style.display = "";
       rl.classList.add("on");
       requestAnimationFrame(() => requestAnimationFrame(() => rl.classList.add("show")));
       setTimeout(() => {
+        if (o && o.noReload) {      // 開箱畫面裡：不真的重整（不然會跳出開箱），只播「重來中 → 重來完成」
+          t1.textContent = "重來完成"; bar.style.display = "none";
+          setTimeout(() => {
+            rl.classList.remove("show");
+            setTimeout(() => { rl.classList.remove("on"); t1.textContent = "人生重來中…"; bar.style.display = ""; busy = false; }, 450);
+          }, 700);
+          return;
+        }
         try { sessionStorage.setItem("fxReloaded", "1"); } catch (e) {}
         location.reload();
       }, fx.hold);
@@ -183,7 +197,9 @@
   const markDone = (id) => { done.add(id); try { sessionStorage.setItem("fxDone", JSON.stringify([...done])); } catch (e) {} };
 
   /* ---------- 點擊 ---------- */
-  document.addEventListener("click", (e) => {
+  const footEl = document.getElementById("site-footer");
+  const IS_HOME = !!(footEl && footEl.dataset.variant === "home");   // 只有首頁的商品連結會觸發特效（購物車的連結不會）
+  if (IS_HOME) document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest('#stage a[href^="product.html?id="], #mstage a[href^="product.html?id="]');
     if (!a) return;
     const id = new URL(a.getAttribute("href"), location.href).searchParams.get("id");
@@ -197,9 +213,21 @@
     stage.querySelectorAll(`a[href$="id=${id}"]`).forEach((n) => n.classList.add("glow"));
     setTimeout(() => {
       stage.querySelectorAll(".glow").forEach((n) => n.classList.remove("glow"));
-      RUN[fx.name](fx);
+      RUN[fx.name](fx, stage, {});
     }, 220);
   }, true);
+
+  /* ---------- 給開箱畫面用：每次呼叫都觸發（不受「只播一次」限制）---------- */
+    window.FX = {
+      has: (id) => !!EFFECTS[id],
+      get busy() { return busy; },
+      run(id, o) {
+        const fx = EFFECTS[id]; o = o || {};
+        if (!fx || busy) return false;
+        RUN[fx.name](fx, o.target || pick(), o);
+        return true;
+      },
+    };
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

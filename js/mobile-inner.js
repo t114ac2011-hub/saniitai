@@ -9,7 +9,6 @@
    ============================================================ */
 const BREAKPOINT = 1023;
 const IMG = {
-  navbg:   "images/nav-bg.png",
   brand:   "images/封面/三位一體♡藥理環.png",
   rope:    "images/按鈕/繩子.png",
   footer:  "images/按鈕/footer.png",
@@ -38,20 +37,22 @@ const IMG = {
   /* ---------- 共用：導覽列、頁尾（和首頁手機版同款）、麵包屑、標題 ---------- */
   const header = () => `
     <header class="mi-head">
-      <div class="bg img nofx" data-img="${IMG.navbg}"></div>
+      <div class="bg"></div>
       <a class="mi-brand img nofx" href="index.html" data-img="${IMG.brand}">三位一體♡藥理循環</a>
       <div class="mi-util"><a href="#" id="mi-search">搜尋</a><a href="login.html">登入</a></div>
       <button class="mi-rope img nofx" id="mi-rope" aria-label="開啟選單" data-img="${IMG.rope}"></button>
     </header>`;
 
   const footer = () => `
-    <div class="m-foot-deco"><div class="m-a img nofx fit-fill" style="--x:0;--y:0;--w:390;--h:129.91" data-img="${IMG.footer}"></div></div>
+    <div class="m-footwrap img nofx" data-img="${IMG.footer}">
+    <div class="m-foot-deco"></div>
     <footer class="m-foot">
       <section><h4>客戶服務</h4><div class="items"><a href="#">訂單/配送進度查詢</a><a href="#">取消訂單/退貨</a><a href="#">更改配送地址</a><a href="#">折價券說明</a><a href="#">FAQ常見問題</a></div></section>
       <section><h4>客戶權益</h4><div class="items"><a href="#">客戶隱私政策</a><a href="#">客戶權利義務</a><a href="#">防詐騙宣導</a></div></section>
       <section><h4>藥師介紹</h4><div class="items"><a href="pharmacist.html?id=li3">陳俐三 藥師</a><a href="pharmacist.html?id=jie">陳婕yo 藥師</a><a href="pharmacist.html?id=si">陳受思 藥師</a></div></section>
       <section><h4>聯絡我們</h4><div class="items col"><a href="#">地址 : 台北市大安區新生南路一段1號</a><a href="tel:0223219068">電話 : (02)2321-9068</a><a href="#">官方社群</a></div></section>
-    </footer>`;
+    </footer>
+    </div>`;
 
   // 麵包屑：items = [["文字", "連結（沒有就是目前這一頁）"], ...]
   const crumb = (items) => `<nav class="mi-crumb"><a href="index.html">首頁</a>` +
@@ -144,41 +145,52 @@ const IMG = {
     $("#mi-buy").onclick = () => { add(); location.href = "cart.html"; };
   }
 
-  /* ---------- 購物車 ---------- */
-  const CART_DEFAULT = [{ id: "16", qty: 1 }, { id: "08", qty: 1 }, { id: "11", qty: 1 }, { id: "17", qty: 3 }, { id: "18", qty: 1 }];
+  /* ---------- 購物車（照 Figma「04｜購物車｜手機版」；外框用我做的木框） ---------- */
+  const CART_DEFAULT = [];   // 預設是空的（要放範例商品的話，寫成 [{ id: "16", qty: 1 }, ...]）
   let cart = readCart() || CART_DEFAULT.map((c) => ({ ...c }));
-  const cartPage = () => `<div class="mi-main" id="mi-cartbox"></div>`;
+  /* 縮圖（76×76 的方框）裡商品圖的位置：[left, top, w, h, 旋轉角度, 填滿方式]（Figma 的 px）
+     沒列在這裡的商品，就放在方框中間 */
+  const CART_THUMB = {
+    "16": [9.44, 6.83, 57.661, 66.203, 29.03, "contain"],    // 陳俐三的醜照盲抽
+    "08": [-5, 4, 86, 73, 0, "contain"],                     // 陳受思衣服上的米粒
+    "11": [0, 0, 76, 76, 0, "cover"],                        // 婕哥不藥
+    "17": [5.02, 8.82, 67.041, 58.39, 22.09, "contain"],     // 陳受思的Q毛盲抽
+    "18": [3.66, 12.57, 67.969, 54.651, 21.55, "contain"],   // 三位一體手寫簽名盲抽
+  };
+  const cartPage = () => `
+    <div class="mi-cartpage">
+      <div class="mi-ctitle"><i></i><h1>購物車</h1><i></i></div>
+      <div class="m-wood mi-cw"><div class="in" id="mi-cartbox"></div></div>
+    </div>`;
   function cartRender() {
     const box = $("#mi-cartbox");
-    let total = 0, count = 0, items = "";
+    let total = 0, items = "";
     cart.forEach((c, i) => {
       const p = PRODUCTS[c.id]; if (!p) return;
-      total += p.price * c.qty; count += c.qty;
+      total += p.price * c.qty;
+      const [x, y, w, h, r, fit] = CART_THUMB[c.id] || [6, 6, 64, 64, 0, "contain"];
       items += `
-        <div class="m-wood mi-ci"><div class="in">
-          <a class="pic img contain nofx" href="product.html?id=${c.id}" data-img="${productImg(c.id)}"></a>
-          <div class="txt">
+        <div class="mi-cr">
+          <a class="th" href="product.html?id=${c.id}"><i class="bg"></i><i class="pi img nofx ${fit === "cover" ? "cov" : "contain"}" style="left:calc(${x} * var(--m));top:calc(${y} * var(--m));width:calc(${w} * var(--m));height:calc(${h} * var(--m));transform:rotate(${r}deg)" data-img="${productImg(c.id)}"></i></a>
+          <div class="inf">
             <a class="nm" href="product.html?id=${c.id}">${p.name}</a>
             <div class="pr">${p.priceText}</div>
-            <div class="ctl">
-              <div class="mi-qty sm" data-i="${i}"><button type="button" data-mi="dec" aria-label="減少">−</button><span>${c.qty}</span><button type="button" data-mi="inc" aria-label="增加">+</button></div>
-              <a class="rm" href="#" data-mi="rm" data-i="${i}">移除</a>
+            <a class="rm" href="#" data-mi="rm" data-i="${i}">移除</a>
+            <div class="qrow">
+              <span class="ql">數量:</span>
+              <div class="mi-cq" data-i="${i}"><button type="button" data-mi="dec" aria-label="減少">−</button><span>${c.qty}</span><button type="button" data-mi="inc" aria-label="增加">+</button></div>
             </div>
           </div>
-        </div></div>`;
+        </div>`;
     });
-    const empty = `<div class="m-wood"><div class="in mi-empty"><p>購物車是空的</p><a class="mi-btn green" href="index.html#m-all">去逛逛</a></div></div>`;
-    box.innerHTML = `
-      ${crumb([["購物車"]])}
-      ${title("購物車")}
-      <div class="mi-cart">${items || empty}</div>
-      ${cart.length ? `
-      <div class="m-wood mi-total"><div class="in">
-        <div class="line"><span>商品件數</span><span>${count}</span></div>
-        <div class="line big"><span class="lb">合計</span><span class="v">${fmt(total)}</span></div>
-        <button type="button" class="mi-btn green" id="mi-checkout">嚴肅結帳</button>
-        <a class="mi-more" href="index.html#m-all">繼續購物</a>
-      </div></div>` : ""}`;
+    box.innerHTML = items
+      ? `<div class="mi-clist">${items}</div>
+         <div class="mi-crule"></div>
+         <div class="mi-csum">
+           <div class="tt">合計:${fmt(total)}</div>
+           <button type="button" class="mi-btn green${btnImg(IMG.btnBuy)}" id="mi-checkout">嚴肅結帳</button>
+         </div>`
+      : `<div class="mi-empty"><p>購物車是空的</p><a class="mi-btn green" href="index.html#m-all">去逛逛</a></div>`;
     loadSlots(box);
   }
   // 注意：這裡用 data-mi，不是 data-act。cart.js 會處理所有 data-act 的點擊，
@@ -189,7 +201,7 @@ const IMG = {
       const t = e.target.closest("#mi-cartbox [data-mi]");
       if (t) {
         e.preventDefault();
-        const i = +(t.dataset.i ?? t.closest(".mi-qty").dataset.i), act = t.dataset.mi;
+        const i = +(t.dataset.i ?? t.closest("[data-i]").dataset.i), act = t.dataset.mi;
         if (act === "inc") cart[i].qty++;
         if (act === "dec") cart[i].qty = Math.max(1, cart[i].qty - 1);
         if (act === "rm") cart.splice(i, 1);
@@ -239,8 +251,17 @@ const IMG = {
       </div>`;
   }
 
+  function pharmacistBind() {       // 藥師證依各自圖片的比例排，不會因為尺寸不同而位置不同
+    const el = host.querySelector(".mi-pcard");
+    const key = new URLSearchParams(location.search).get("id");
+    const p = PHARMACISTS[key] || PHARMACISTS.si;
+    const im = new Image();
+    im.onload = () => { if (el && im.naturalWidth) el.style.aspectRatio = im.naturalWidth + " / " + im.naturalHeight; };
+    im.src = p.img;
+  }
+
   /* ---------- 組裝 ---------- */
-  const PAGES = { product: [productPage, productBind], cart: [cartPage, cartBind], login: [loginPage, () => formBind("login")], register: [registerPage, () => formBind("register")], pharmacist: [pharmacistPage] };
+  const PAGES = { product: [productPage, productBind], cart: [cartPage, cartBind], login: [loginPage, () => formBind("login")], register: [registerPage, () => formBind("register")], pharmacist: [pharmacistPage, pharmacistBind] };
   function formBind(kind) {
     $("#mi-form").addEventListener("submit", (e) => {
       e.preventDefault();

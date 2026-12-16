@@ -36,10 +36,15 @@
       t.style.setProperty("--y", 354);
       const c = document.getElementById("ph-card");
       ["x","y","w","h"].forEach((k, i) => c.style.setProperty("--" + k, [x, y, w, h][i]));
-      c.dataset.img = p.img;
+           c.dataset.img = p.img;
+      // 三位藥師同一個左上角、同一個寬度；高度依各自圖片的比例算，位置才會一致
+      const im = new Image();
+      im.onload = () => { if (im.naturalWidth) c.style.setProperty("--h", PH_W * im.naturalHeight / im.naturalWidth); };
+      im.src = p.img;
       loadSlots(document.getElementById("stage"));
     })();
   </script>
   <script src="js/mobile-inner.js"></script>
+  <script src="js/bgm.js"></script>
 </body>
 </html>

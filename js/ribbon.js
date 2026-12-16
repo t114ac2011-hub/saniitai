@@ -25,7 +25,17 @@ const RIBBON_ANIMS = [
   { id: "ribbon-3", key: "data3", json: "images/動畫2/data3.json", img: "images/鼻嘎/小佑.png", box: { x: 251, y: 1680, size: 177 } },
 ];
 
-const STAGE_W = 1440; // 設計稿寬度
+/* 手機版：同樣三個動畫，只是畫面寬 390、角色最後停的位置和大小照 Figma 手機版首頁
+   （box 的 x、y 是在「活動優惠」區塊裡的位置，size 是角色圖邊長）
+   對應：ribbon-1 灰髮貓耳 = 中間、ribbon-2 紅髮 = 右邊、ribbon-3 魔女 = 左邊 */
+const RIBBON_ANIMS_M = [
+  { id: "mribbon-1", key: "data1", json: RIBBON_ANIMS[0].json, img: RIBBON_ANIMS[0].img, box: { x: 150, y: 393, size: 76 }, still: "m-char-1" },
+  { id: "mribbon-2", key: "data2", json: RIBBON_ANIMS[1].json, img: RIBBON_ANIMS[1].img, box: { x: 248, y: 384, size: 63 }, still: "m-char-2" },
+  { id: "mribbon-3", key: "data3", json: RIBBON_ANIMS[2].json, img: RIBBON_ANIMS[2].img, box: { x: 36,  y: 384, size: 72 }, still: "m-char-3" },
+];
+
+const IS_M = document.documentElement.classList.contains("is-m");
+const STAGE_W = IS_M ? 390 : 1440; // 設計稿寬度（手機版 390、電腦版 1440）
 
 /* ---- 角色「飄來飄去」的抖動路徑 ----
    data1 的 After Effects wiggle 已經轉成一格一格的位置（很順）；
@@ -162,6 +172,7 @@ async function startRibbon(cfg, reduce) {
     autoplay: false,
     animationData: data,
   });
+  if (cfg.still) { const st = document.getElementById(cfg.still); if (st) st.style.display = "none"; }   // 手機版：動畫載好了，就把備用的靜態圖藏起來
 
   if (reduce) { anim.goToAndStop(anim.totalFrames - 1, true); return; } // 系統設定「減少動態效果」
 
@@ -188,7 +199,9 @@ async function startRibbon(cfg, reduce) {
     return;
   }
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  for (const cfg of RIBBON_ANIMS) {
+  // 手機版的內容是 mobile.js 在 DOMContentLoaded 才產生的：等它做好再找容器
+  if (IS_M && document.readyState === "loading") await new Promise((ok) => document.addEventListener("DOMContentLoaded", ok));
+  for (const cfg of (IS_M ? RIBBON_ANIMS_M : RIBBON_ANIMS)) {
     try { await startRibbon(cfg, reduce); }
     catch (e) { console.error("[" + cfg.id + "] 動畫載入失敗：", e); }
   }

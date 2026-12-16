@@ -36,10 +36,13 @@ const DELIVERY = "配送方式: 快速到貨 / 宅配到家 / 便利商店";
 /* 圖片檔名：product-01.png ... product-18.png（放在 images/） */
 const productImg = (id) => `images/商品/p${id}.png`;
 
-/* 購物車 / 登入 / 註冊 / 藥師 的共用資料 */
+/* 藥師證圖片位置：三位藥師共用同一個「左上角 + 寬度」，以白髮的陳受思為準；高度依各自圖片的比例自動算。
+   PH_X / PH_Y / PH_W：左上角位置與寬度（設計稿單位）；PH_DOWN：整體再往下移多少（想再下去一點就加大） */
+const PH_X = 163, PH_Y = 401, PH_W = 1148, PH_DOWN = 40;
+const PH_CARD = [PH_X, PH_Y + PH_DOWN, PH_W, 887];   // 最後一個數字只是圖片還沒載入前的暫時高度
 const PHARMACISTS = {
-  si:    { title: "藥理循環の特聘藥師—陳受思",  card: [163, 401, 1148, 887], img: "images/鼻嘎/受思藥師證.png" },
-  jie:   { title: "藥理循環の特聘藥師—陳婕yo",  card: [123, 378, 1194, 746], img: "images/鼻嘎/婕yo藥師證.png" },
-  li3:   { title: "藥理循環の特聘藥師—陳俐三",  card: [123, 372, 1194, 759], img: "images/鼻嘎/利三藥師證.png" },
-  cheng3:{ title: "藥理循環の特聘藥師—陳俐三",  card: [123, 372, 1194, 759], img: "images/鼻嘎/利三藥師證.png" },
+  si:    { title: "藥理循環の特聘藥師—陳受思",  card: PH_CARD, img: "images/鼻嘎/受思藥師證.png" },
+  jie:   { title: "藥理循環の特聘藥師—陳婕yo",  card: PH_CARD, img: "images/鼻嘎/婕yo藥師證.png" },
+  li3:   { title: "藥理循環の特聘藥師—陳俐三",  card: PH_CARD, img: "images/鼻嘎/利三藥師證.png" },
+  cheng3:{ title: "藥理循環の特聘藥師—陳俐三",  card: PH_CARD, img: "images/鼻嘎/利三藥師證.png" },
 };
